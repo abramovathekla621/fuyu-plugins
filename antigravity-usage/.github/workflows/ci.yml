@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Type check, lint, test and check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test --if-present
+      - run: npm run check
+
+  package:
+    name: Pack and try the market submission
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: The tag matches the version in package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME but package.json has $version"
+            exit 1
+          fi
+      - run: npm run package
+      - name: Dry-run fuyu-plugin publish with a key made for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npx fuyu-plugin keygen --key "$RUNNER_TEMP/dry-run.key" > /dev/null
+          npx fuyu-plugin publish --dry-run --key "$RUNNER_TEMP/dry-run.key"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.event.repository.name }}-${{ github.ref_name }}
+          path: build/*.fuyu
+          if-no-files-found: error

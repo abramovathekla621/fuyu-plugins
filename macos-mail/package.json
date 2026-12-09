@@ -1,0 +1,117 @@
+{
+  "name": "@abramovathekla621/macos-mail",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Bridge all macOS Apple Mail accounts to Fuyu island alerts, unread inbox, and home widget.",
+  "keywords": [
+    "mail",
+    "apple mail",
+    "email",
+    "inbox",
+    "macos",
+    "邮件",
+    "邮箱",
+    "未读邮件",
+    "提醒"
+  ],
+  "license": "MIT",
+  "author": "abramovathekla621",
+  "homepage": "https://github.com/abramovathekla621/fuyu-plugins/tree/main/macos-mail",
+  "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+  "bugs": "https://github.com/abramovathekla621/fuyu-plugins/issues",
+  "engines": {
+    "fuyu": ">=0.3.12-beta.2"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check",
+    "test": "fuyu-plugin test",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "Mac 邮件",
+      "en": "Apple Mail"
+    },
+    "description": {
+      "zh-CN": "免配账号桥接 macOS 系统「邮件」全部邮箱，支持新邮件弹窗、未读收件箱与首页组件。",
+      "en": "Bridge all macOS Apple Mail accounts to Fuyu island alerts, unread inbox, and home widget."
+    },
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "岛上收件箱：自动汇总系统邮件全部账号未读，一键打开或标为已读",
+          "en": "Island inbox: unread mail across all Apple Mail accounts with one-click open and mark read"
+        }
+      },
+      {
+        "path": "screenshots/bar.png",
+        "caption": {
+          "zh-CN": "收起条：实时显示未读邮件数",
+          "en": "Collapsed bar: live unread email count"
+        }
+      }
+    ],
+    "categories": [
+      "messages"
+    ],
+    "platforms": [
+      "macos"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js",
+      "settings": "dist/settings.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "commands",
+        "messages/v1"
+      ],
+      "optional": [
+        "locale",
+        "mcp"
+      ]
+    },
+    "slots": [
+      "island.page/v1",
+      "island.collapsed/v1",
+      "island.widget/v1",
+      "settings.section/v1"
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": {
+          "zh-CN": "立即检查 Mac 邮件未读",
+          "en": "Check Apple Mail unread now"
+        },
+        "menus": [
+          "island"
+        ]
+      },
+      {
+        "id": "openMail",
+        "title": {
+          "zh-CN": "打开系统邮件 App",
+          "en": "Open Apple Mail"
+        }
+      }
+    ]
+  }
+}

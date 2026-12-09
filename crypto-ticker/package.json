@@ -1,0 +1,128 @@
+{
+  "name": "@abramovathekla621/crypto-ticker",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Live crypto quotes on the island: Gate small-cap, Binance & OKX via WebSocket with charts and price alerts.",
+  "keywords": [
+    "crypto",
+    "bitcoin",
+    "btc",
+    "eth",
+    "gate",
+    "binance",
+    "okx",
+    "ticker",
+    "websocket",
+    "alert",
+    "加密币",
+    "加密货币",
+    "行情",
+    "币价",
+    "提醒",
+    "小币"
+  ],
+  "license": "MIT",
+  "author": "abramovathekla621",
+  "homepage": "https://github.com/abramovathekla621/fuyu-plugins/tree/main/crypto-ticker",
+  "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+  "bugs": "https://github.com/abramovathekla621/fuyu-plugins/issues",
+  "engines": {
+    "fuyu": ">=0.3.12-beta.2"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check",
+    "test": "fuyu-plugin test",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "加密行情",
+      "en": "Crypto"
+    },
+    "description": {
+      "zh-CN": "在岛上看加密币实时行情：支持 Gate 小币、Binance、OKX，WebSocket 秒级跳动、K 线与到价/异动提醒。",
+      "en": "Live crypto quotes on the island: Gate small-cap, Binance & OKX via WebSocket with charts and price alerts."
+    },
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "岛上行情页：左图右表展示实时价、K 线走势与多交易所自选列表",
+          "en": "Island page: live chart, 24h metrics, and multi-exchange watchlist"
+        }
+      },
+      {
+        "path": "screenshots/bar.png",
+        "caption": {
+          "zh-CN": "收起条：自选加密币 WebSocket 秒级更新轮播显示",
+          "en": "Collapsed bar: live WebSocket crypto quotes rotating on the bar"
+        }
+      }
+    ],
+    "categories": [
+      "information"
+    ],
+    "platforms": [
+      "macos",
+      "windows"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js",
+      "settings": "dist/settings.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "commands"
+      ],
+      "optional": [
+        "http",
+        "settings",
+        "locale",
+        "messages/v1",
+        "mcp"
+      ]
+    },
+    "slots": [
+      "island.page/v1",
+      "island.collapsed/v1",
+      "island.widget/v1",
+      "settings.section/v1"
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": {
+          "zh-CN": "立即刷新加密行情",
+          "en": "Refresh crypto quotes now"
+        },
+        "menus": [
+          "island"
+        ]
+      }
+    ],
+    "network": [
+      "api.gateio.ws",
+      "data-api.binance.vision",
+      "data-stream.binance.vision",
+      "www.okx.com",
+      "ws.okx.com",
+      "open.er-api.com"
+    ]
+  }
+}

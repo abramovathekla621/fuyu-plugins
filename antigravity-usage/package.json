@@ -1,0 +1,130 @@
+{
+  "name": "@abramovathekla621/antigravity-usage",
+  "version": "0.2.4",
+  "type": "module",
+  "description": "Local Antigravity token usage dashboard and API-equivalent cost estimator with automatic background incremental refresh.",
+  "keywords": [
+    "antigravity",
+    "token",
+    "usage",
+    "cost",
+    "gemini",
+    "claude",
+    "用量",
+    "费用",
+    "统计"
+  ],
+  "license": "MIT",
+  "author": "abramovathekla621",
+  "homepage": "https://github.com/abramovathekla621/fuyu-plugins/tree/main/antigravity-usage",
+  "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+  "bugs": "https://github.com/abramovathekla621/fuyu-plugins/issues",
+  "engines": {
+    "fuyu": ">=0.3.12-beta.2"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check",
+    "test": "fuyu-plugin test",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "Antigravity 用量",
+      "en": "Antigravity Usage"
+    },
+    "description": {
+      "zh-CN": "后台增量扫描本机 Antigravity Token 用量与趋势，每日同步官方价格估算 API 费用。",
+      "en": "Local Antigravity token usage dashboard and API-equivalent cost estimator with automatic background incremental refresh."
+    },
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "岛上用量看板：等效费用、Token 构成、时间卡片与模型明细",
+          "en": "Island usage dashboard: estimated API cost, token split, time cards, and per-model breakdown"
+        }
+      },
+      {
+        "path": "screenshots/bar.png",
+        "caption": {
+          "zh-CN": "收起条：后台增量刷新实时展示今日费用与 Token",
+          "en": "Collapsed bar: real-time today cost and tokens updated automatically in the background"
+        }
+      }
+    ],
+    "categories": [
+      "productivity"
+    ],
+    "platforms": [
+      "macos",
+      "windows"
+    ],
+    "host": "dist/host.js",
+    "activation": [
+      "window:island",
+      "window:settings",
+      "command:refresh",
+      "command:refreshPricing"
+    ],
+    "client": {
+      "island": "dist/island.js",
+      "settings": "dist/settings.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "commands"
+      ],
+      "optional": [
+        "http",
+        "settings",
+        "locale",
+        "mcp"
+      ]
+    },
+    "slots": [
+      "island.page/v1",
+      "island.collapsed/v1",
+      "island.widget/v1",
+      "settings.section/v1"
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": {
+          "zh-CN": "立即扫描 Antigravity 用量",
+          "en": "Scan Antigravity usage now"
+        },
+        "menus": [
+          "island"
+        ]
+      },
+      {
+        "id": "refreshPricing",
+        "title": {
+          "zh-CN": "同步官方模型价格与汇率",
+          "en": "Sync official model pricing and FX"
+        }
+      }
+    ],
+    "network": [
+      "aistudio.google.com",
+      "platform.claude.com",
+      "open.er-api.com"
+    ]
+  }
+}
