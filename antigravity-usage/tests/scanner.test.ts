@@ -164,9 +164,9 @@ test("aligns gen_metadata to steps by gen_idx and bot_id when retried step_type=
   const convDir = join(profilesRoot, "account1", "antigravity-cli", "conversations");
   mkdirSync(convDir, { recursive: true });
 
-  const nowMs = new Date("2026-12-08T17:30:00+08:00").getTime();
-  const tsHour10 = Math.floor(new Date("2026-12-08T10:15:00+08:00").getTime() / 1000);
-  const tsHour16 = Math.floor(new Date("2026-12-08T16:45:00+08:00").getTime() / 1000);
+  const nowMs = new Date(2026, 11, 8, 17, 30, 0).getTime();
+  const tsHour10 = Math.floor(new Date(2026, 11, 8, 10, 15, 0).getTime() / 1000);
+  const tsHour16 = Math.floor(new Date(2026, 11, 8, 16, 45, 0).getTime() / 1000);
 
   const dbPath = join(convDir, "misaligned.db");
   const db = new DatabaseSync(dbPath);
