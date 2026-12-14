@@ -1,0 +1,120 @@
+{
+  "name": "@abramovathekla621/authenticator",
+  "version": "0.1.3",
+  "type": "module",
+  "description": "Offline TOTP/HOTP/Steam 2FA manager with OS keychain encryption, timed auto-lock, unified search, and one-click paste.",
+  "keywords": [
+    "2fa",
+    "totp",
+    "hotp",
+    "otp",
+    "authenticator",
+    "mfa",
+    "steam",
+    "security",
+    "验证码",
+    "动态口令",
+    "两步验证",
+    "身份验证器"
+  ],
+  "license": "MIT",
+  "author": "abramovathekla621",
+  "homepage": "https://github.com/abramovathekla621/fuyu-plugins/tree/main/authenticator",
+  "repository": "https://github.com/abramovathekla621/fuyu-plugins",
+  "bugs": "https://github.com/abramovathekla621/fuyu-plugins/issues",
+  "engines": {
+    "fuyu": ">=0.3.12-beta.2"
+  },
+  "scripts": {
+    "dev": "fuyu-plugin dev",
+    "build": "fuyu-plugin build",
+    "check": "fuyu-plugin check",
+    "test": "fuyu-plugin test",
+    "package": "fuyu-plugin pack",
+    "typecheck": "tsc",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.1.8",
+    "eslint": "^10.14.0",
+    "fuyu-plugin": "^2.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "fuyu": {
+    "manifest": 1,
+    "displayName": {
+      "zh-CN": "2FA 验证码",
+      "en": "2FA Authenticator"
+    },
+    "description": {
+      "zh-CN": "纯离线 TOTP/HOTP/Steam 验证码管理，钥匙串加密、定时自动锁定、统一搜索直出与一键粘贴。",
+      "en": "Offline TOTP/HOTP/Steam 2FA manager with OS keychain encryption, timed auto-lock, unified search, and one-click paste."
+    },
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      {
+        "path": "screenshots/page.png",
+        "caption": {
+          "zh-CN": "岛上 2FA 面板：实时动态码、环形倒计时、临期下期预览与一键复制粘贴",
+          "en": "Island 2FA dashboard: live codes, countdown rings, next-code preview, and one-click copy/paste"
+        }
+      },
+      {
+        "path": "screenshots/bar.png",
+        "caption": {
+          "zh-CN": "可选收起条：默认关闭防窥屏，开启后可钉选常用账号并受锁定保护",
+          "en": "Optional collapsed bar: off by default for privacy, respects vault lock when enabled"
+        }
+      }
+    ],
+    "categories": [
+      "utilities",
+      "productivity"
+    ],
+    "platforms": [
+      "macos"
+    ],
+    "host": "dist/host.js",
+    "client": {
+      "island": "dist/island.js",
+      "settings": "dist/settings.js"
+    },
+    "inject": {
+      "required": [
+        "clients",
+        "commands",
+        "secrets/v1"
+      ],
+      "optional": [
+        "biometrics/v1",
+        "clipboard/v1",
+        "system-context/v1",
+        "settings",
+        "locale",
+        "island",
+        "search.sources",
+        "clipboard.actions"
+      ]
+    },
+    "slots": [
+      "island.page/v1",
+      "island.collapsed/v1",
+      "island.widget/v1",
+      "settings.section/v1"
+    ],
+    "commands": [
+      {
+        "id": "lock",
+        "title": {
+          "zh-CN": "立即锁定 2FA 验证码",
+          "en": "Lock 2FA Authenticator now"
+        },
+        "menus": [
+          "island"
+        ]
+      }
+    ]
+  }
+}

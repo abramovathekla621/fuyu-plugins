@@ -1,0 +1,1155 @@
+/* Fuyu 2FA Authenticator — Dark & Light Adaptive Styles */
+.fa-root {
+  font-family: var(--fuyu-plugin-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: var(--fuyu-plugin-text, #f3f4f6);
+  --fa-ok: light-dark(#15803d, #34d399);
+  --fa-ok-bg: light-dark(rgba(21, 128, 61, 0.11), rgba(52, 211, 153, 0.14));
+  --fa-warn: var(--fuyu-plugin-warning, light-dark(#b45309, #fbbf24));
+  --fa-danger: var(--fuyu-plugin-danger, light-dark(#dc2626, #f87171));
+  --fa-accent: var(--fuyu-plugin-accent, light-dark(#2563eb, #60a5fa));
+  --fa-accent-bg: light-dark(rgba(37, 99, 235, 0.11), rgba(96, 165, 250, 0.16));
+  --fa-card-hover: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.075));
+  --fa-input-bg: light-dark(rgba(0, 0, 0, 0.045), rgba(255, 255, 255, 0.06));
+  --fa-subtle-bg: light-dark(rgba(0, 0, 0, 0.035), rgba(255, 255, 255, 0.045));
+}
+
+.fa-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.fa-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.fa-muted {
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+/* ==================== Island Page ==================== */
+.fa-page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 8px;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.fa-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.fa-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 160px;
+  min-width: 110px;
+}
+
+.fa-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  pointer-events: none;
+}
+
+.fa-search-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 10px 0 28px;
+  border-radius: 999px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.11));
+  background: var(--fa-input-bg);
+  color: inherit;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.fa-search-input:focus {
+  border-color: var(--fa-accent);
+}
+
+.fa-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fa-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.11));
+  background: var(--fa-ok-bg);
+  color: var(--fa-ok);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fa-lock-pill:hover {
+  filter: brightness(1.08);
+}
+
+.fa-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.1));
+  background: var(--fa-subtle-bg);
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fa-icon-btn:hover {
+  background: var(--fa-card-hover);
+}
+
+.fa-icon-btn.is-active {
+  background: var(--fa-accent-bg);
+  border-color: var(--fa-accent);
+  color: var(--fa-accent);
+}
+
+/* Filter chips bar */
+.fa-filters {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 1px;
+}
+
+.fa-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.fa-chip {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.1));
+  background: transparent;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fa-chip:hover {
+  color: inherit;
+  background: var(--fa-subtle-bg);
+}
+
+.fa-chip.is-active {
+  background: var(--fa-accent-bg);
+  border-color: var(--fa-accent);
+  color: var(--fa-accent);
+  font-weight: 600;
+}
+
+/* Toast banner */
+.fa-toast {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--fa-ok-bg);
+  color: var(--fa-ok);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.fa-toast.is-error {
+  background: light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.14));
+  color: var(--fa-danger);
+}
+
+/* Card Grid */
+.fa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding-right: 2px;
+  min-width: 0;
+  flex: 1;
+  align-content: start;
+}
+
+@container (max-width: 500px) {
+  .fa-grid {
+    grid-template-columns: 1fr;
+  }
+  .fa-lock-pill-text {
+    display: none;
+  }
+}
+
+.fa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: calc(var(--fuyu-plugin-radius, 12px) - 1px);
+  background: var(--fuyu-plugin-surface, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.09));
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+  min-width: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.fa-card:hover {
+  background: var(--fa-card-hover);
+  border-color: light-dark(rgba(0, 0, 0, 0.18), rgba(255, 255, 255, 0.2));
+}
+
+.fa-card.is-copied {
+  border-color: var(--fa-ok);
+}
+
+.fa-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fa-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  letter-spacing: -0.02em;
+}
+
+.fa-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fa-issuer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fa-issuer {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fa-pin-dot {
+  color: var(--fa-accent);
+  flex-shrink: 0;
+}
+
+.fa-account {
+  font-size: 11px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fa-card-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fa-code-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fa-code {
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.fa-code.is-urgent {
+  color: var(--fa-danger);
+}
+
+.fa-code.is-masked {
+  letter-spacing: 0.09em;
+  opacity: 0.72;
+}
+
+.fa-next-pill {
+  align-self: flex-start;
+  border: none;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--fa-accent-bg);
+  color: var(--fa-accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fa-next-pill:hover {
+  filter: brightness(1.1);
+}
+
+.fa-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fa-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.1));
+  background: var(--fa-subtle-bg);
+  color: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fa-mini-btn:hover {
+  background: var(--fa-accent-bg);
+  border-color: var(--fa-accent);
+  color: var(--fa-accent);
+}
+
+.fa-hotp-tag {
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--fa-subtle-bg);
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  flex-shrink: 0;
+}
+
+/* Countdown Ring */
+.fa-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fa-ring-track {
+  stroke: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+}
+
+.fa-ring.is-ok .fa-ring-arc {
+  stroke: var(--fa-ok);
+}
+
+.fa-ring.is-warn .fa-ring-arc {
+  stroke: var(--fa-warn);
+}
+
+.fa-ring.is-urgent .fa-ring-arc {
+  stroke: var(--fa-danger);
+}
+
+.fa-ring-label {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-ring.is-urgent .fa-ring-label {
+  color: var(--fa-danger);
+}
+
+/* Locked Overlay & Empty State */
+.fa-center-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.fa-lock-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fa-accent-bg);
+  color: var(--fa-accent);
+}
+
+.fa-center-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fa-center-desc {
+  max-width: 340px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-unlock-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.fa-unlock-form .fa-input {
+  flex: 1;
+}
+
+.fa-input {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.14));
+  background: var(--fa-input-bg);
+  color: inherit;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.fa-input:focus {
+  border-color: var(--fa-accent);
+}
+
+.fa-textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.14));
+  background: var(--fa-input-bg);
+  color: inherit;
+  font-size: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.fa-textarea:focus {
+  border-color: var(--fa-accent);
+}
+
+.fa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.12));
+  background: var(--fa-subtle-bg);
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fa-btn:hover:not(:disabled) {
+  background: var(--fa-card-hover);
+}
+
+.fa-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.fa-btn-primary {
+  background: var(--fa-accent);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.fa-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  background: var(--fa-accent);
+}
+
+.fa-btn-danger {
+  color: var(--fa-danger);
+  border-color: light-dark(rgba(220, 38, 38, 0.35), rgba(248, 113, 113, 0.35));
+}
+
+.fa-btn-danger:hover:not(:disabled) {
+  background: light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.14));
+}
+
+/* Quick Import Inline Panel */
+.fa-import-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--fuyu-plugin-radius, 12px);
+  background: var(--fuyu-plugin-surface, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.12));
+}
+
+.fa-import-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.fa-import-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== Collapsed Bar ==================== */
+.fa-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+  font-size: 12px;
+  white-space: nowrap;
+  max-width: max-content;
+}
+
+.fa-bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.fa-bar-issuer {
+  font-size: 11.5px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fa-bar-code {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.fa-bar-sec {
+  font-size: 10.5px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-bar-sec.is-urgent {
+  color: var(--fa-danger);
+}
+
+/* ==================== Island Widget ==================== */
+.fa-widget {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.fa-widget.is-compact {
+  padding: 2px;
+}
+
+.fa-widget-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.fa-widget-list {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.fa-widget-layer-enter {
+  position: relative;
+  z-index: 2;
+}
+
+.fa-widget-layer-leave {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes fa-widget-in-next {
+  from {
+    opacity: 0.25;
+    transform: translateY(108%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+  }
+}
+
+@keyframes fa-widget-out-next {
+  from {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+  }
+  to {
+    opacity: 0.15;
+    transform: translateY(-108%) scale(0.94);
+  }
+}
+
+@keyframes fa-widget-in-prev {
+  from {
+    opacity: 0.25;
+    transform: translateY(-108%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+  }
+}
+
+@keyframes fa-widget-out-prev {
+  from {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+  }
+  to {
+    opacity: 0.15;
+    transform: translateY(108%) scale(0.94);
+  }
+}
+
+@keyframes fa-widget-next-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fa-widget-list.is-enter-next {
+  animation: fa-widget-in-next 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  will-change: transform, opacity;
+}
+
+.fa-widget-list.is-leave-next {
+  animation: fa-widget-out-next 320ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.fa-widget-list.is-enter-prev {
+  animation: fa-widget-in-prev 340ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  will-change: transform, opacity;
+}
+
+.fa-widget-list.is-leave-prev {
+  animation: fa-widget-out-prev 320ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-widget-list.is-enter-next,
+  .fa-widget-list.is-enter-prev,
+  .fa-widget-next-pill {
+    animation: none;
+  }
+
+  .fa-widget-layer-leave {
+    display: none;
+  }
+}
+
+.fa-widget-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--fa-subtle-bg);
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.08));
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fa-widget.is-compact .fa-widget-item {
+  padding: 6px 7px;
+}
+
+.fa-widget-item:hover {
+  background: var(--fa-card-hover);
+}
+
+.fa-widget-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.fa-widget-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fa-widget-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.fa-widget-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.fa-widget-issuer {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fa-widget.is-compact .fa-widget-issuer {
+  font-size: 11px;
+}
+
+.fa-widget-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fa-widget-sec {
+  font-size: 10.5px;
+}
+
+.fa-widget-sec.is-urgent {
+  color: var(--fa-danger);
+}
+
+.fa-widget-pager {
+  font-size: 9.5px;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--fa-accent-bg);
+  color: var(--fa-accent);
+  font-weight: 600;
+}
+
+.fa-widget-account {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 11px;
+}
+
+.fa-widget.is-compact .fa-widget-account {
+  font-size: 9.5px;
+  padding-left: 0;
+}
+
+.fa-widget-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fa-widget.is-compact .fa-widget-code-row.has-next {
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+
+.fa-widget-code {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.fa-widget.is-single:not(.is-compact) .fa-widget-code {
+  font-size: 17px;
+}
+
+.fa-widget.is-single:not(.is-compact) .fa-widget-code-row.has-next .fa-widget-code {
+  font-size: 15.5px;
+  letter-spacing: 0.03em;
+}
+
+.fa-widget.is-compact .fa-widget-code {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+
+.fa-widget.is-compact .fa-widget-code-row.has-next .fa-widget-code {
+  font-size: 12.5px;
+}
+
+.fa-widget-code.is-urgent {
+  color: var(--fa-danger);
+}
+
+.fa-widget-code.is-masked {
+  letter-spacing: 0.1em;
+}
+
+.fa-widget-next-pill {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.12));
+  background: var(--fa-accent-bg);
+  color: var(--fa-accent);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  animation: fa-widget-next-in 180ms ease-out both;
+}
+
+.fa-widget-next-pill:hover {
+  filter: brightness(1.12);
+}
+
+.fa-widget.is-compact .fa-widget-next-pill {
+  font-size: 9.5px;
+  padding: 1px 4px;
+}
+
+.fa-widget-bar-track {
+  height: 3px;
+  border-radius: 999px;
+  background: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.11));
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.fa-widget-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fa-ok);
+  transition: width 350ms linear;
+}
+
+.fa-widget-bar-fill.is-urgent {
+  background: var(--fa-danger);
+}
+
+/* ==================== Settings Section ==================== */
+.fa-settings {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fa-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--fuyu-plugin-radius, 12px);
+  background: var(--fuyu-plugin-surface, rgba(255, 255, 255, 0.035));
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.09));
+}
+
+.fa-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fa-section-title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.fa-section-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.fa-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.fa-row-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.fa-row-sub {
+  font-size: 11px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.14));
+  background: var(--fa-input-bg);
+  color: inherit;
+  font-size: 12px;
+}
+
+.fa-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container (max-width: 540px) {
+  .fa-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fa-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fa-field-full {
+  grid-column: 1 / -1;
+}
+
+.fa-field label {
+  font-size: 11.5px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+}
+
+.fa-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--fa-subtle-bg);
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.08));
+  gap: 3px;
+  align-self: flex-start;
+}
+
+.fa-tab {
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fa-tab.is-active {
+  background: var(--fa-accent);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.fa-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--fa-subtle-bg);
+  border: 1px dashed var(--fuyu-plugin-border, rgba(255, 255, 255, 0.14));
+  font-size: 12px;
+}
+
+.fa-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--fa-subtle-bg);
+  border: 1px solid var(--fuyu-plugin-border, rgba(255, 255, 255, 0.07));
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.fa-account-row-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.fa-account-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fa-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--fa-accent-bg);
+  color: var(--fa-accent);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.fa-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fa-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.fa-swatch.is-selected {
+  border-color: var(--fuyu-plugin-text, #ffffff);
+  transform: scale(1.1);
+}
+
+.fa-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--fuyu-plugin-text-muted, #9ca3af);
+  padding: 2px 4px;
+}

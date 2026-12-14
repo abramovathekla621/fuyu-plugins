@@ -19,6 +19,7 @@ jobs:
           - antigravity-usage
           - macos-mail
           - crypto-ticker
+          - authenticator
     defaults:
       run:
         working-directory: ${{ matrix.plugin }}
