@@ -2,6 +2,8 @@
 
 基于 [浮屿 (Fuyu)](https://github.com/TixXin/fuyu) 插件平台 v3 开发的纯本地 Antigravity Token 用量看板与 API 等效费用估算插件。
 
+> **支持平台**：仅限 `macOS`（`fuyu.platforms: ["macos"]`，Windows 环境未测试）。
+
 功能逻辑参考并重构自开源项目 [anglee0323/agy-switch](https://github.com/anglee0323/agy-switch) 的本地用量统计与官方定价解析模块，重点解决了原桌面端必须打开主窗口才会刷新用量与价格表的问题：依托浮屿常驻宿主进程与文件指纹增量缓存，实现毫秒级后台自动刷新与实时收起条展示。
 
 ## 主要功能

@@ -70,8 +70,7 @@
       "productivity"
     ],
     "platforms": [
-      "macos",
-      "windows"
+      "macos"
     ],
     "host": "dist/host.js",
     "activation": [
