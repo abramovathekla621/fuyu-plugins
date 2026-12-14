@@ -1,6 +1,6 @@
 {
   "name": "@abramovathekla621/crypto-ticker",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Live crypto quotes on the island: Gate small-cap, Binance & OKX via WebSocket with charts and price alerts.",
   "keywords": [
@@ -77,8 +77,7 @@
       "information"
     ],
     "platforms": [
-      "macos",
-      "windows"
+      "macos"
     ],
     "host": "dist/host.js",
     "client": {

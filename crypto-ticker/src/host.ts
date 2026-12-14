@@ -506,6 +506,9 @@ export function apply(ctx: Context, deps: HostTestDeps = {}) {
   async function refreshRest(forceAll = false): Promise<CryptoPluginState> {
     if (disposed || refreshing) return snapshot();
     ensureSelection();
+    if (config.wsEnabled) {
+      wsManager.ensureHealthy(nowFn());
+    }
     if (config.watchlist.length === 0) {
       publish();
       return snapshot();

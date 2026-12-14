@@ -6,7 +6,8 @@ import type { TickerPatch, TimerScheduler, WebSocketFactory, WebSocketLike } fro
 
 const WS_OPEN = 1;
 const PING_INTERVAL_MS = 20_000;
-const STALE_TIMEOUT_MS = 50_000;
+const CONNECT_TIMEOUT_MS = 15_000;
+const STALE_TIMEOUT_MS = 90_000;
 const INITIAL_RECONNECT_MS = 2_000;
 const MAX_RECONNECT_MS = 30_000;
 const EXCHANGES: ExchangeId[] = ["gate", "binance", "okx"];
@@ -18,7 +19,9 @@ interface ExchangeSocketState {
   ws: WebSocketLike | null;
   status: WsConnStatus;
   retryMs: number;
+  lastAttemptAt: number;
   lastMessageAt: number;
+  stopConnectTimeout: (() => void) | null;
   stopReconnect: (() => void) | null;
   stopPing: (() => void) | null;
   symbolLookup: Map<string, WatchItem>;
@@ -69,7 +72,9 @@ export class ExchangeWsManager {
         ws: null,
         status: "disabled",
         retryMs: INITIAL_RECONNECT_MS,
+        lastAttemptAt: 0,
         lastMessageAt: 0,
+        stopConnectTimeout: null,
         stopReconnect: null,
         stopPing: null,
         symbolLookup: new Map(),
@@ -120,6 +125,29 @@ export class ExchangeWsManager {
     }
   }
 
+  ensureHealthy(nowMs = Date.now()): void {
+    if (this.stopped || !this.enabled) return;
+    for (const slot of this.sockets.values()) {
+      if (slot.items.length === 0) continue;
+      if (!slot.ws && !slot.stopReconnect) {
+        slot.retryMs = INITIAL_RECONNECT_MS;
+        this.connectSlot(slot);
+        continue;
+      }
+      if (slot.ws && slot.status !== "connected" && nowMs - slot.lastAttemptAt > CONNECT_TIMEOUT_MS + 5_000) {
+        this.handleSocketLoss(slot, slot.ws);
+        continue;
+      }
+      if (
+        slot.ws &&
+        slot.status === "connected" &&
+        (slot.ws.readyState !== WS_OPEN || nowMs - slot.lastMessageAt > STALE_TIMEOUT_MS)
+      ) {
+        this.handleSocketLoss(slot, slot.ws);
+      }
+    }
+  }
+
   stop(): void {
     this.stopped = true;
     for (const slot of this.sockets.values()) {
@@ -134,6 +162,10 @@ export class ExchangeWsManager {
   }
 
   private clearTimers(slot: ExchangeSocketState): void {
+    if (slot.stopConnectTimeout) {
+      slot.stopConnectTimeout();
+      slot.stopConnectTimeout = null;
+    }
     if (slot.stopReconnect) {
       slot.stopReconnect();
       slot.stopReconnect = null;
@@ -142,6 +174,18 @@ export class ExchangeWsManager {
       slot.stopPing();
       slot.stopPing = null;
     }
+  }
+
+  private handleSocketLoss(slot: ExchangeSocketState, ws: WebSocketLike): void {
+    if (slot.ws !== ws) return;
+    this.closeSocketQuietly(ws);
+    slot.ws = null;
+    this.clearTimers(slot);
+    if (this.stopped || !this.enabled || slot.items.length === 0) {
+      this.setStatus(slot, "disabled");
+      return;
+    }
+    this.scheduleReconnect(slot);
   }
 
   private closeSocketQuietly(ws: WebSocketLike | null): void {
@@ -192,10 +236,21 @@ export class ExchangeWsManager {
     }
 
     slot.ws = ws;
-    slot.lastMessageAt = Date.now();
+    slot.lastAttemptAt = Date.now();
+    slot.lastMessageAt = slot.lastAttemptAt;
+
+    slot.stopConnectTimeout = this.scheduler.setTimeout(() => {
+      slot.stopConnectTimeout = null;
+      if (this.stopped || slot.ws !== ws || ws.readyState === WS_OPEN) return;
+      this.handleSocketLoss(slot, ws);
+    }, CONNECT_TIMEOUT_MS);
 
     ws.onopen = () => {
       if (this.stopped || slot.ws !== ws) return;
+      if (slot.stopConnectTimeout) {
+        slot.stopConnectTimeout();
+        slot.stopConnectTimeout = null;
+      }
       slot.retryMs = INITIAL_RECONNECT_MS;
       slot.lastMessageAt = Date.now();
       this.setStatus(slot, "connected");
@@ -211,18 +266,12 @@ export class ExchangeWsManager {
     };
 
     ws.onerror = () => {
-      // onclose handles reconnect cleanly; avoid double scheduling.
+      // Node 22 undici WebSocket may emit onerror without onclose when TCP drops mid-handshake.
+      this.handleSocketLoss(slot, ws);
     };
 
     ws.onclose = () => {
-      if (slot.ws !== ws) return;
-      slot.ws = null;
-      this.clearTimers(slot);
-      if (this.stopped || !this.enabled || slot.items.length === 0) {
-        this.setStatus(slot, "disabled");
-        return;
-      }
-      this.scheduleReconnect(slot);
+      this.handleSocketLoss(slot, ws);
     };
   }
 
@@ -260,10 +309,7 @@ export class ExchangeWsManager {
       if (this.stopped || slot.ws !== ws) return;
       const idleMs = Date.now() - slot.lastMessageAt;
       if (idleMs > STALE_TIMEOUT_MS) {
-        this.closeSocketQuietly(ws);
-        slot.ws = null;
-        this.clearTimers(slot);
-        this.scheduleReconnect(slot);
+        this.handleSocketLoss(slot, ws);
         return;
       }
       if (ws.readyState !== WS_OPEN) return;
